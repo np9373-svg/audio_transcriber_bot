@@ -1,0 +1,3 @@
+services:
+  transcription:
+    gpus: all

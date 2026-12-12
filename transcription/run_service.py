@@ -31,7 +31,8 @@ def main():
     # exec creates a new Python process: the dynamic loader sees LD_LIBRARY_PATH
     # before any CUDA extension is imported. This also reaches the model child.
     os.execve(sys.executable, [sys.executable, "-m", "uvicorn", "transcription.src.main:app",
-                             "--host", args.host, "--port", str(args.port), "--workers", "1"],
+                             "--host", args.host, "--port", str(args.port), "--workers", "1",
+                             "--timeout-graceful-shutdown", "5"],
               service_environment())
 
 

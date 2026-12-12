@@ -5,3 +5,10 @@
 .venv/
 __pycache__/
 *.py[cod]
+
+# Local snapshots, experiment exports and test recording
+/archive/
+/transcription/archive/
+/outputs/
+/audio_test.ogg
+/.gstack/

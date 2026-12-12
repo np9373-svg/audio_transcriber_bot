@@ -1,0 +1,40 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: bot/Dockerfile
+    env_file: .env
+    environment:
+      BOT_TRANSCRIPTION_URL: http://transcription:8001
+      BOT_SUMMARIZATION_URL: http://summarization:8002
+      BOT_TEMP_DIR: /tmp/audio-bot
+    stop_grace_period: 15s
+  transcription:
+    build:
+      context: .
+      dockerfile: transcription/Dockerfile
+      args:
+        INSTALL_GPU_LIBS: ${TRANSCRIPTION_INSTALL_GPU_LIBS:-true}
+    env_file: .env
+    environment:
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cuda}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-float16}
+      WHISPER_MODEL_DIR: /models
+      TRANSCRIPTION_TEMP_DIR: /tmp/audio-transcription
+    volumes:
+      - transcription-models:/models
+    ports:
+      - '127.0.0.1:8001:8001'
+    stop_grace_period: 15s
+  summarization:
+    build:
+      context: .
+      dockerfile: summarization/Dockerfile
+    env_file: .env
+    volumes:
+      - ./summarization/configs:/app/configs:ro
+    ports:
+      - '127.0.0.1:8002:8002'
+
+volumes:
+  transcription-models:

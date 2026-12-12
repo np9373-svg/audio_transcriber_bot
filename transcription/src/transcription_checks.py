@@ -1,10 +1,5 @@
-"""Pure result checks, ready to connect to the transcription pipeline.
+"""Check transcript segments for repeated non-overlapping phrases and low avg_logprob.
 
-Repetition detection adapts the idea from
-/home/np/PycharmProjects/video/src/local_whisper/qa.py. Unlike that implementation,
-it compares consecutive non-overlapping phrases, not adjacent sliding bigrams.
-The confidence check is new. No model is invoked here. Only the two checks
-in the current requirements are active: repetition and low avg_logprob.
 Defaults are initial settings, not measured accuracy criteria. The service builds
 TranscriptionCheckSettings from its environment configuration in settings.py.
 """
